@@ -1,0 +1,25 @@
+{
+  "name": "Guía CTO/NAP/FAT",
+  "short_name": "CTO Guide",
+  "description": "Identificador de Cajas Terminales Ópticas - Red Neutra, VTR y Claro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e272e",
+  "theme_color": "#ff4757",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

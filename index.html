@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff4757">
+  <meta name="description" content="Identificador de CTO/NAP/FAT - Red Neutra, VTR y Claro">
+  <title>Guía CTO/NAP/FAT</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>📡 CTO/NAP/FAT <span>Guide</span></h1>
+      <p>Identificador de Cajas Terminales Ópticas</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Camera Section -->
+    <section class="camera-section card">
+      <h2>📷 Capturar CTO</h2>
+      <div class="camera-container">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <div class="camera-controls">
+          <button id="startCamera" class="btn btn-primary">Activar Cámara</button>
+          <button id="takePhoto" class="btn btn-success" disabled>📸 Capturar</button>
+          <button id="retakePhoto" class="btn btn-secondary" style="display:none;">🔄 Repetir</button>
+        </div>
+      </div>
+      <div id="photoPreview" class="photo-preview" style="display:none;">
+        <img id="previewImage" alt="Vista previa">
+      </div>
+    </section>
+
+    <!-- Manual Selection Section -->
+    <section class="selection-section card">
+      <h2>🔍 Identificar Manualmente</h2>
+
+      <div class="form-group">
+        <label for="networkSelect">Red</label>
+        <select id="networkSelect">
+          <option value="">-- Seleccionar Red --</option>
+          <option value="red-neutra">Red Neutra (CTO)</option>
+          <option value="red-vtr">Red VTR (NAP)</option>
+          <option value="red-claro">Red Claro (FAT)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="typeSelect">Tipo</label>
+        <select id="typeSelect" disabled>
+          <option value="">-- Primero selecciona una Red --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="vendorSelect">Vendor</label>
+        <select id="vendorSelect" disabled>
+          <option value="">-- Primero selecciona un Tipo --</option>
+        </select>
+      </div>
+
+      <button id="searchBtn" class="btn btn-primary" disabled>🔍 Buscar Información</button>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results-section card" style="display:none;">
+      <h2>📋 Información del CTO</h2>
+
+      <div class="result-header">
+        <div class="badge" id="resultNetwork"></div>
+        <h3 id="resultTitle"></h3>
+      </div>
+
+      <div class="result-content">
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Vendor:</span>
+            <span class="info-value" id="resultVendor"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Puertos:</span>
+            <span class="info-value" id="resultPorts"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Conector:</span>
+            <span class="info-value" id="resultConnector"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Ubicación:</span>
+            <span class="info-value" id="resultLocation"></span>
+          </div>
+        </div>
+
+        <div class="cto-image-container" id="ctoImageContainer" style="display:none;">
+          <h4>📷 Referencia Visual</h4>
+          <img id="ctoImage" src="" alt="CTO/NAP/FAT">
+        </div>
+
+        <div class="connection-guide" id="connectionGuide">
+          <h4>🔌 Guía de Conexión</h4>
+          <p id="connectionText"></p>
+        </div>
+
+        <div class="notes-section" id="notesSection">
+          <h4>📝 Notas Importantes</h4>
+          <ul id="notesList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Reference Section -->
+    <section class="reference-section card">
+      <h2>📚 Referencia Rápida</h2>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-colors">Códigos de Color</button>
+        <button class="tab-btn" data-tab="tab-steps">Pasos TOA</button>
+        <button class="tab-btn" data-tab="tab-tips">Consejos</button>
+      </div>
+
+      <div class="tab-content active" id="tab-colors">
+        <h4>Colores de Fibras (Red Neutra)</h4>
+        <table class="color-table">
+          <thead>
+            <tr><th>Buffer</th><th>Color</th><th>Fibra</th><th>Color</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><span class="color-dot" style="background:white;border:1px solid #ccc;"></span> Blanco</td><td>1</td><td><span class="color-dot" style="background:green;"></span> Verde</td></tr>
+            <tr><td>2</td><td><span class="color-dot" style="background:red;"></span> Rojo</td><td>2</td><td><span class="color-dot" style="background:red;"></span> Rojo</td></tr>
+            <tr><td>3</td><td><span class="color-dot" style="background:blue;"></span> Azul</td><td>3</td><td><span class="color-dot" style="background:blue;"></span> Azul</td></tr>
+            <tr><td>4</td><td><span class="color-dot" style="background:green;"></span> Verde</td><td>4</td><td><span class="color-dot" style="background:yellow;"></span> Amarillo</td></tr>
+            <tr><td>-</td><td>-</td><td>5</td><td><span class="color-dot" style="background:gray;"></span> Gris</td></tr>
+            <tr><td>-</td><td>-</td><td>6</td><td><span class="color-dot" style="background:violet;"></span> Violeta</td></tr>
+            <tr><td>-</td><td>-</td><td>7</td><td><span class="color-dot" style="background:brown;"></span> Marrón</td></tr>
+            <tr><td>-</td><td>-</td><td>8</td><td><span class="color-dot" style="background:orange;"></span> Naranja</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-content" id="tab-steps">
+        <h4>Identificación en TOA</h4>
+        <ol>
+          <li><strong>Red Neutra:</strong> Verificar "Marca y Red" → NFTT</li>
+          <li><strong>Red VTR:</strong> Verificar "Marca y Red" → VTR</li>
+          <li><strong>Red Claro:</strong> Verificar "Marca y Red" → Claro</li>
+          <li>Revisar "Información del Servicio" para dirección y puerto</li>
+        </ol>
+      </div>
+
+      <div class="tab-content" id="tab-tips">
+        <h4>Consejos de Instalación</h4>
+        <ul>
+          <li>Validar estado de la CTO antes de intervenir</li>
+          <li>Usar Power Meter para verificar señal</li>
+          <li>Rotular correctamente los jumpers</li>
+          <li>Agrupar cables con velcro, no amarras metálicas</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Guía Técnica CTO/NAP/FAT © 2026</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
